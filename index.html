@@ -1,0 +1,270 @@
+from pathlib import Path
+
+html = r'''<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>پشکنینی لێدانی دڵ</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap');
+
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif}
+body{background:#c8aab6;overflow:hidden}
+
+.app{
+  width:100%;height:100%;min-height:700px;position:relative;
+  background:
+    radial-gradient(circle at 18% 35%,rgba(255,150,170,.48),transparent 27%),
+    radial-gradient(circle at 80% 55%,rgba(255,190,210,.42),transparent 30%),
+    linear-gradient(145deg,#bba0ad,#d9bec8);
+}
+
+/* پشتەوەی شێوازی TikTok */
+.fake-ui{position:absolute;inset:0;color:white}
+.top{
+  height:88px;padding:21px 24px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-weight:700;font-size:16px;
+}
+.tabs{
+  display:flex;gap:28px;justify-content:center;
+  font-size:18px;margin-top:-39px;
+}
+.tabs b{border-bottom:3px solid white;padding-bottom:10px}
+.side{
+  position:absolute;right:18px;top:270px;
+  display:flex;flex-direction:column;gap:18px;align-items:center;
+}
+.circle{
+  width:54px;height:54px;border-radius:50%;
+  background:#fff;color:#777;display:grid;place-items:center;font-size:25px;
+}
+.bottom{
+  position:absolute;bottom:0;left:0;right:0;height:160px;
+  background:#050505;color:#fff;padding:18px 22px;
+}
+.bottom .icons{
+  display:flex;justify-content:space-between;
+  margin-top:42px;font-size:28px;
+}
+
+/* شاشەکان */
+.overlay{
+  position:absolute;inset:0;
+  background:rgba(116,66,87,.27);
+  backdrop-filter:blur(7px);
+  -webkit-backdrop-filter:blur(7px);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;
+}
+.modal{
+  width:min(88%,610px);
+  background:rgba(255,255,255,.97);
+  border:2px solid #ff9d9d;
+  border-radius:30px;
+  box-shadow:0 12px 45px rgba(128,45,74,.28);
+  padding:32px 26px;
+  text-align:center;color:#8c1746;
+  animation:pop .3s ease;
+}
+@keyframes pop{
+  from{transform:scale(.92);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+.spinner{
+  width:70px;height:70px;border-radius:50%;
+  margin:0 auto 22px;
+  border:8px solid #ffdce3;
+  border-top-color:#ad174d;
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.modal h2{
+  font-size:23px;margin:0 0 20px;font-weight:800;
+}
+.modal p{
+  font-size:17px;font-weight:600;margin:0;
+}
+.scan-btn{
+  margin-top:22px;border:0;border-radius:30px;
+  padding:15px 36px;
+  background:linear-gradient(90deg,#ff8a8c,#ff697d);
+  color:#fff;font:700 17px inherit;cursor:pointer;
+  box-shadow:0 7px 18px #ffb1bc88;
+}
+
+/* ئەنجامی کۆتایی */
+.result{text-align:right}
+.result-title{
+  font-size:25px;font-weight:800;
+  text-align:center;margin-bottom:12px;
+}
+.result .dash{
+  border-top:2px dashed #e5a7b6;
+  margin:12px 0 18px;
+}
+.rrow{
+  background:#fff1f5;
+  border-radius:14px;
+  padding:11px 14px;
+  margin:9px 0;
+  font-size:15px;
+  line-height:1.8;
+}
+.rrow b{
+  float:right;margin-left:10px;color:#777;
+}
+.doctor{
+  margin-top:15px;
+  background:#fff0f4;
+  border-right:4px solid #b51450;
+  border-radius:14px;
+  padding:14px;
+  font-size:14px;
+  line-height:2;
+}
+.music{
+  margin-top:15px;
+  background:#fff0f4;
+  border-radius:15px;
+  padding:10px;
+}
+.music-title{
+  font-weight:800;
+  margin-bottom:5px;
+}
+.music audio{width:100%;height:38px}
+.hidden{display:none}
+
+@media(max-width:500px){
+  .modal{width:90%;padding:27px 19px}
+  .modal h2{font-size:19px}
+  .modal p{font-size:15px}
+  .result-title{font-size:20px}
+  .rrow{font-size:13px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+  <div class="fake-ui">
+    <div class="top">
+      <span>12:23 🛏</span>
+      <span>▮▮▮ &nbsp; Wi‑Fi &nbsp; 24</span>
+    </div>
+
+    <div class="tabs">
+      <span>Community</span>
+      <span>Following</span>
+      <b>For You</b>
+    </div>
+
+    <div class="side">
+      <div class="circle">♡</div><div>388</div>
+      <div class="circle">•••</div><div>13</div>
+      <div class="circle">🔖</div><div>91</div>
+      <div class="circle">↗</div><div>446</div>
+    </div>
+
+    <div class="bottom">
+      <div style="font-size:20px;font-weight:700">Codex</div>
+      <div style="font-size:14px;margin-top:5px">
+        Decide consciously, to order a link to this beautiful and special project...
+      </div>
+      <div class="icons">
+        <span>⌂</span><span>♧</span><span>＋</span><span>▣</span><span>♙</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ١ -->
+  <div id="loading" class="overlay">
+    <div class="modal">
+      <div class="spinner"></div>
+      <p>ئامادەکردنی ئەنجامی پشکنین...</p>
+    </div>
+  </div>
+
+  <!-- ٢ -->
+  <div id="ready" class="overlay hidden">
+    <div class="modal">
+      <h2>📋 ئەنجامی پشکنینەکە تەواو بوو!</h2>
+      <button class="scan-btn" onclick="showResult()">بینینی ئەنجامەکەم</button>
+    </div>
+  </div>
+
+  <!-- ٣ -->
+  <div id="result" class="overlay hidden">
+    <div class="modal result">
+
+      <div class="result-title">پشکنینی تایبەتی دڵ ❤️</div>
+
+      <div class="dash"></div>
+
+      <div class="rrow">
+        <b>تشخیصی پزیشکی:</b>
+        تێکچوونی نەرم و نیانی لێدانی دڵ 💗
+      </div>
+
+      <div class="rrow">
+        <b>ئەنجامی پشکنین:</b>
+        سەلمێنرا کە تەنها بۆ من لێدەدات 🔐
+      </div>
+
+      <div class="rrow">
+        <b>ڕێژەی خۆشحاڵی:</b>
+        زیاتر لە توانای پێوەرەکانی مۆنیتەرە 📈
+      </div>
+
+      <div class="rrow">
+        <b>چارەسەر ـ خێرا:</b>
+        تکایە دەستبەجێ نامەیەک بنێرە و قسە لەگەڵ بکە 😘
+      </div>
+
+      <div class="doctor">
+        <b>🩺 ڕێنمایی پزیشکی:</b><br>
+        نەخۆشە هیچ درمانێکی ناویەت، تەنها کاتێک دەتوانێت باشتر بێت
+        کە سەیری خۆت بکات و گوێ لە لێدانی دڵت بگرێت! ❤️🥰
+      </div>
+
+      <!-- گۆرانی؛ ئەگەر music.mp3 لە GitHub لەگەڵ index.html بێت کار دەکات -->
+      <div class="music">
+        <div class="music-title">🎵 گۆرانی</div>
+        <audio id="myMusic" controls loop preload="metadata">
+          <source src="music.mp3" type="audio/mpeg">
+        </audio>
+      </div>
+
+      <button class="scan-btn" onclick="location.reload()">
+        👩🏻‍⚕️💗 سپاس دکتۆر گیان!
+      </button>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+setTimeout(()=>{
+  document.getElementById('loading').classList.add('hidden');
+  document.getElementById('ready').classList.remove('hidden');
+},2600);
+
+function showResult(){
+  document.getElementById('ready').classList.add('hidden');
+  document.getElementById('result').classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>'''
+
+path = Path("/mnt/data/peshkinini_dil_same_text_final.html")
+path.write_text(html, encoding="utf-8")
+print(f"[⬇️ HTML ـی هەمان شێوە و هەمان نوسین](sandbox:{path})")
